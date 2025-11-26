@@ -1,69 +1,37 @@
-import re
+import re   # Make sure this line is NOT overwritten anywhere
 
-def check_password_strength(password):
-    # Initialize score and feedback
+def check_password(password):
     score = 0
-    feedback = []
 
-    # Check length
+    # Length check
     if len(password) >= 12:
         score += 2
-        feedback.append("Good: Password is 12+ characters.")
     elif len(password) >= 8:
         score += 1
-        feedback.append("Okay: Password is 8+ characters, but 12+ is better.")
-    else:
-        feedback.append("Weak: Password is too short (<8 characters).")
 
-    # Check for uppercase letters
-    if re.search("[A-Z]", password):
+    # Uppercase, lowercase, digits, special characters
+    if re.search(r"[A-Z]", password):
         score += 1
-        feedback.append("Good: Contains uppercase letters.")
-    else:
-        feedback.append("Weak: No uppercase letters.")
-
-    # Check for lowercase letters
-    if re.search("[a-z]", password):
+    if re.search(r"[a-z]", password):
         score += 1
-        feedback.append("Good: Contains lowercase letters.")
-    else:
-        feedback.append("Weak: No lowercase letters.")
-
-    # Check for numbers
-    if re.search("[0-9]", password):
+    if re.search(r"[0-9]", password):
         score += 1
-        feedback.append("Good: Contains numbers.")
-    else:
-        feedback.append("Weak: No numbers.")
-
-    # Check for special characters
-    if re.search("[!@#$%^&*(),.?\":{}|<>]", password):
+    if re.search(r"[!@#$%^&*(),.?\":{}|<>]", password):
         score += 1
-        feedback.append("Good: Contains special characters.")
-    else:
-        feedback.append("Weak: No special characters.")
 
-    # Check for common passwords (simplified example)
-    common_passwords = ["password", "123456", "qwerty"]
-    if password.lower() in common_passwords:
-        score = 0
-        feedback.append("Critical: Password is too common!")
-
-    # Provide overall strength
-    if score >= 5:
-        strength = "Strong"
+    # Decide strength
+    if score >= 6:
+        return "Strong"
     elif score >= 3:
-        strength = "Moderate"
+        return "Average"
     else:
-        strength = "Weak"
+        return "Weak"
 
-    return strength, feedback
 
-# Test the password
-password = input("Enter a password to test: ")
-strength, feedback = check_password_strength(password)
-
-print(f"\nPassword Strength: {strength}")
-print("Feedback:")
-for comment in feedback:
-    print(f"- {comment}")
+# ----------------------
+# Run the program
+# ----------------------
+if __name__ == "__main__":
+    password = input("Enter a password: ")
+    strength = check_password(password)
+    print(f"\nPassword Strength: {strength}")
